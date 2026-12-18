@@ -7338,7 +7338,7 @@ html body main .vista ol.pasos li button.ayuda-q:not(#a):not(#b):not(#c):not(#d)
         hh.classList.add("r10-oculta");
       }
       var tb3 = lst.querySelector("tbody"), filas3 = [...tb3.querySelectorAll("tr")].filter(function(r) {
-        return !r.classList.contains("det");
+        return !r.classList.contains("det") && !r.classList.contains("c6-seg-con");
       });
       filas3.forEach(function(r) {
         var id = (r.textContent.match(/PP-\d{3}/) || [])[0] || "", s2 = SEG[id];
@@ -7368,7 +7368,7 @@ html body main .vista ol.pasos li button.ayuda-q:not(#a):not(#b):not(#c):not(#d)
         return SEG[a.textContent.match(/PP-\d{3}/)[0]][2] - SEG[b.textContent.match(/PP-\d{3}/)[0]][2];
       });
       if (orden4.some(function(r, k) {
-        return tb3.querySelectorAll("tr:not(.det):not([data-r10-mas])")[k] !== r;
+        return tb3.querySelectorAll("tr:not(.det):not(.c6-seg-con):not([data-r10-mas])")[k] !== r;
       })) orden4.forEach(function(r) {
         var d = r.nextElementSibling && r.nextElementSibling.classList.contains("det") ? r.nextElementSibling : null;
         tb3.insertBefore(r, tb3.firstChild ? null : null);
@@ -7380,18 +7380,19 @@ html body main .vista ol.pasos li button.ayuda-q:not(#a):not(#b):not(#c):not(#d)
       var tit = cabS && (cabS.querySelector("h2, h3, strong, .f-titulo") || cabS.firstElementChild);
       if (tit && !/requieren seguimiento/.test(tit.textContent)) {
         tit.childNodes.forEach(function(n3) {
-          if (n3.nodeType === 3 && /Procesos del plan/.test(n3.textContent)) n3.textContent = n3.textContent.replace(/Procesos del plan.*$/, "Procesos que requieren seguimiento ");
+          if (n3.nodeType === 3 && /Procesos del plan/.test(n3.textContent)) n3.textContent = n3.textContent.replace(/Procesos del plan.*$/, "Procesos y contratos que requieren seguimiento ");
         });
       }
       var cnt = cabS && [...cabS.querySelectorAll("span, b, small")].find(function(e) {
         return /^\d+$/.test(e.textContent.trim());
       });
-      if (cnt && cnt.textContent !== "4") cnt.textContent = String(Object.keys(SEG).length);
+      var nSeg = String(Object.keys(SEG).length + (window.__segExtra ? window.__segExtra() : 0));
+      if (cnt && cnt.textContent !== nSeg) cnt.textContent = nSeg;
       var cap = lst.querySelector("caption"), conCuenta = !!lsw.parentElement.querySelector(".a-cuenta");
-      var capTxt = "Procesos que requieren seguimiento" + (conCuenta ? "" : " (" + Object.keys(SEG).length + ")");
+      var capTxt = "Procesos y contratos que requieren seguimiento" + (conCuenta ? "" : " (" + nSeg + ")");
       if (cap && cap.textContent !== capTxt) cap.textContent = capTxt;
       var acn = lsw.parentElement.querySelector(".a-cab-nombre");
-      if (acn && acn.textContent !== "Procesos que requieren seguimiento") acn.textContent = "Procesos que requieren seguimiento";
+      if (acn && acn.textContent !== "Procesos y contratos que requieren seguimiento") acn.textContent = "Procesos y contratos que requieren seguimiento";
       lsw.querySelectorAll(".paginacion").forEach(function(pg) {
         pg.setAttribute("data-r10-sola", "");
       });
@@ -12871,20 +12872,6 @@ html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k3):not(#k4) > .pc-avance:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) !important}
  }
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-areas:"obj av" "meta av" "ia ia" "pie pie" !important;grid-template-rows:auto 1fr auto auto !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F7F9FA!important;border-radius:var(--pc-r)!important;padding:24px !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-h:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:16px!important;line-height:24px!important;font-weight:600!important;color:var(--pc-tx)!important;margin:0!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-sub:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:4px 0 0 !important;font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-l:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){list-style:none!important;margin:20px 0 0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:20px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-cab:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-n:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-flex!important;align-items:center!important;gap:8px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-tx)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{width:20px!important;height:20px!important;font-size:20px!important;color:var(--pc-link)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:24px!important;line-height:32px!important;font-weight:700!important;color:var(--pc-oc)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-pista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative!important;height:12px!important;margin-top:6px!important;border-radius:8px!important;background:#E4E4E4!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-pista i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:absolute!important;left:0!important;top:0!important;bottom:0!important;background:var(--pc-acc2)!important;border-radius:8px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-plazo .cmpb-pista i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#7C8A96!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-pista b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:absolute!important;top:-4px!important;bottom:-4px!important;width:2px!important;margin-left:-1px!important;background:var(--pc-tx)!important;border-radius:2px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:6px 0 0 !important;font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important;display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:4px 12px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-dif:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:600!important;color:var(--pc-tx)!important}
 @media (max-width:900px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"obj" "av" "meta" "ia" "pie" !important;grid-template-rows:none !important}
  }
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-c:not(#k1):not(#k2):not(#k3):not(#k4):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"obj" "av" "ia" "pie" !important;grid-template-rows:none !important}
@@ -12919,79 +12906,18 @@ html body .vista[data-ruta="/operacion"] .pc-esop.cmp-c:not(#k1):not(#k2):not(#k
  }
 @media (max-width:900px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) > .pc-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
  }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){white-space:nowrap!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-n:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){min-width:0!important}
 @media (min-width:901px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-obj:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-c:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-obj:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid !important;grid-template-columns:200px minmax(0,1fr) !important;column-gap:32px !important;align-items:start !important}
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-obj > .pc-obj-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-c:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-obj > .pc-obj-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:1 !important;grid-row:1 / span 3 !important;margin:2px 0 0 !important}
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-obj > :not(.pc-obj-t):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-c:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-obj > :not(.pc-obj-t):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:2 !important;max-width:none !important}
 }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin-top:20px!important;padding:20px!important;background:#fff!important;border:1px solid #D9E2E8!important;border-radius:var(--pc-r)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:40px!important;line-height:48px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-v span:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:20px!important;font-weight:400!important;color:var(--pc-tx2)!important;margin-left:6px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-ind:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:4px 0 0 !important;font-size:16px!important;line-height:24px!important;font-weight:600!important;color:var(--pc-tx)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-pista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){height:16px!important;margin-top:12px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmp-ir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-flex!important;margin-top:8px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-sec:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:24px 0 0!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-tx2)!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta .cmpb-l:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin-top:12px!important;gap:16px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta .cmpb-l .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:20px!important;line-height:28px!important}
-@media (max-width:480px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){padding:16px!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:32px!important;line-height:40px!important}
- }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-cab:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex-direction:column !important;align-items:flex-start !important;gap:4px !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){white-space:normal !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-v span:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){white-space:nowrap!important}
 @media (min-width:901px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,3fr) minmax(0,2fr) !important;grid-template-areas:"obj meta" "av av" "ia ia" "pie pie" !important;grid-template-rows:none !important;column-gap:48px !important;row-gap:24px !important;align-items:start !important}
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px 24px !important;margin:22px 0 0 !important;align-content:start !important}
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) #pc-f-meta > *:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:32px !important;align-items:start !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta > .cmpb-h:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta > .cmpb-sub:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:1 / -1 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta > .cmpb-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:1 !important;grid-row:3 / span 2 !important;margin-top:16px !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta > .cmpb-sec:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:2 !important;grid-row:3 !important;margin-top:16px !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta > .cmpb-l:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:2 !important;grid-row:4 !important}
 }
-@media (min-width:901px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-rows:auto auto auto 1fr !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-conmeta > .cmpb-l:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin-top:12px !important}
- }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#EAF6F6 !important;border-color:#B5DADA !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#005050 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{color:#005050 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-pista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#CFE5E5 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-pista i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#007A7A !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#2F4F4F !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmp-ir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#005050 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-flex!important;align-items:center!important;gap:6px!important;padding:2px 10px!important;border:1px solid!important;border-radius:999px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;white-space:nowrap!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{content:""!important;width:8px!important;height:8px!important;border-radius:50%!important;background:currentColor!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est-av:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F9F3E7!important;border-color:#E0C892!important;color:#603600!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est-ok:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#EFF5F1!important;border-color:#B0D5BC!important;color:#004F26!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){align-items:center!important}
-@media (max-width:480px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){white-space:normal!important}
- }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){align-items:center!important}
-@media (max-width:480px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){border-radius:12px!important;align-items:baseline!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{flex:none!important;transform:translateY(-1px)!important}
- }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est-medio:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F9F3E7!important;border-color:#E0C892!important;color:#603600!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-est-alto:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#FCF0F0!important;border-color:#F6B8BA!important;color:#790722!important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#EFF5F1 !important;border-color:#B0D5BC !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F9F3E7 !important;border-color:#E0C892 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#FCF0F0 !important;border-color:#F6B8BA !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before,html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok .cmp-ir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#004F26 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before,html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio .cmp-ir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#603600 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto .cmpb-v:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before,html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto .cmp-ir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#790722 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok .cmpb-pista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#D5E8DB !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok .cmpb-pista i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#00763F !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio .cmpb-pista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#EEE2C6 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio .cmpb-pista i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#8A5300 !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto .cmpb-pista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F3D9DC !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto .cmpb-pista i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#B3263A !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-ok .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-medio .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-alto .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:var(--pc-tx2) !important}
 html body #pc-ia-cu .pc-fuentes li:not(#r4a):not(#r4b):not(#r4c):not(#r4d):not(#r4e):not(#r4f):not(#k1):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:84px minmax(0,1fr)!important;font-size:12px!important;line-height:16px!important;column-gap:12px!important}
 html body #pc-ia-cu .pc-fuentes ul:not(#r4a):not(#r4b):not(#r4c):not(#r4d):not(#r4e):not(#r4f):not(#k1):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){gap:8px!important}
 @media (max-width:720px){html body #pc-ia-cu .pc-fuentes li:not(#r4a):not(#r4b):not(#r4c):not(#r4d):not(#r4e):not(#r4f):not(#k1):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:1fr!important;gap:0!important}
  }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-vacia:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F3F3F3 !important;border-color:#CBCACA !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta .cmpb-v.cmpb-v-vacia:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:20px !important;line-height:28px !important;color:var(--pc-tx2) !important}
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-meta.cmpb-r-vacia .cmpb-n .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{color:var(--pc-tx2) !important}
 html body .vista[data-ruta="/operacion"] .cmp-sel:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 16px!important;margin:0 0 16px!important;padding:12px 16px!important;border:1px dashed #7FA8C4!important;border-radius:var(--pc-r)!important;background:#F3F8FB!important}
 html body .vista[data-ruta="/operacion"] .cmp-sel-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-tx)!important}
 html body .vista[data-ruta="/operacion"] .cmp-sel-g:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-wrap:wrap!important;gap:8px!important}
@@ -13005,7 +12931,6 @@ html body .vista[data-ruta="/operacion"] .cmp-sel-rec:not(#pc0):not(#pc1):not(#p
 @media (max-width:480px){html body .vista[data-ruta="/operacion"] .cmp-sel-g:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex-direction:column!important;align-items:stretch!important;width:100%!important}
 html body .vista[data-ruta="/operacion"] .cmp-sel-b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){justify-content:flex-start!important}
  }
-html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4) .cmpb-pista b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#004E70 !important}
 html body .vista[data-ruta="/operacion"] .cmp-sel-hoy .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmp-sel-hoy .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important}
 @media (min-width:901px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,3fr) minmax(0,2fr) !important;grid-template-areas:"obj meta" "av av" "ia ia" "pie pie" !important;column-gap:48px !important;row-gap:24px !important;align-items:start !important}
 html body .vista[data-ruta="/operacion"] .pc-esop.cmp-a:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) > .pc-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px 24px !important;padding:0 !important;border:0 !important;margin:22px 0 0 !important;align-content:start !important}
@@ -13135,27 +13060,7 @@ html body .vista[data-ruta="/operacion"] .cmpa-ley a:not(#pc0):not(#pc1):not(#pc
 html body .vista[data-ruta="/operacion"] .cmpa-ley a:hover:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){text-decoration-color:currentColor!important}
 html body .vista[data-ruta="/operacion"] .cmpa-ley i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:10px!important;height:10px!important;border-radius:50%!important}
 html body .vista[data-ruta="/operacion"] .cmpa-ley b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:700!important}
-html body .vista[data-ruta="/operacion"] .cmpa-dos:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px!important;padding-top:16px!important;border-top:1px solid #E4E4E4!important}
-html body .vista[data-ruta="/operacion"] .cmpa-col:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;gap:8px!important;align-items:flex-start!important}
 html body .vista[data-ruta="/operacion"] .cmpa-h:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-tx)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-cuenta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-grid!important;place-items:center!important;min-width:22px!important;height:22px!important;padding:0 6px!important;border-radius:999px!important;background:#F3F3F3!important;font-size:12px!important;font-weight:700!important;color:#413F3F!important}
-html body .vista[data-ruta="/operacion"] .cmpa-cuenta-mal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#FCF0F0!important;color:#790722!important}
-html body .vista[data-ruta="/operacion"] .cmpa-us:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){list-style:none!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:4px!important;width:100%!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;gap:12px!important;align-items:baseline!important;min-height:28px!important;font-size:14px!important;line-height:20px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u-cod:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:600!important;color:var(--pc-link)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid!important;grid-template-columns:minmax(0,1fr) auto 16px!important;gap:4px 16px!important;align-items:center!important;width:100%!important;padding:12px 16px!important;border:1px solid #E4E4E4!important;border-radius:8px!important;background:#fff!important;color:var(--pc-tx)!important;text-decoration:none!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con:hover:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F7F9FA!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con:focus-visible:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){outline:2px solid #007EB6!important;outline-offset:2px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;min-width:0!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-t .pc-op-cod:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:600!important;color:var(--pc-link)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-n:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-m:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important;white-space:nowrap!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-m b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:var(--pc-tx)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-chip:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:1 / 3!important;justify-self:start!important;padding:2px 10px!important;border:1px solid #E0C892!important;border-radius:999px!important;background:#F9F3E7!important;color:#603600!important;font-size:12px!important;line-height:16px!important;font-weight:600!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-f:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:3!important;grid-row:1 / 3!important;color:var(--pc-tx2)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-pie:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0!important;font-size:12px!important;line-height:16px!important;color:var(--pc-tx2)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-lista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){list-style:none!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-gr:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;gap:8px!important}
 html body .vista[data-ruta="/operacion"] .cmpa-linea:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0!important;padding-top:12px!important;border-top:1px solid #E4E4E4!important;font-size:14px!important;line-height:22px!important;color:var(--pc-tx2)!important}
 html body .vista[data-ruta="/operacion"] .cmpa-linea a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:var(--pc-tx2)!important;text-underline-offset:3px!important}
 html body .vista[data-ruta="/operacion"] .cmpa-linea a b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:var(--pc-tx)!important}
@@ -13171,55 +13076,148 @@ html body .vista[data-ruta="/operacion"] .cmpa-et-b:not(#pc0):not(#pc1):not(#pc2
 html body .vista[data-ruta="/operacion"] .cmpa-et-b i:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important;height:100%!important;border-radius:999px!important}
 html body .vista[data-ruta="/operacion"] .cmpa-et-con .cmpa-et-b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:none!important}
 html body .vista[data-ruta="/operacion"] .cmpa-et-c:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){text-align:right!important;font-size:16px!important;line-height:24px!important;font-weight:700!important;color:var(--pc-oc)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-us-in:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:4px 0 4px 16px!important;padding-left:16px!important;border-left:2px solid #E4E4E4!important;width:auto!important}
-html body .vista[data-ruta="/operacion"] .cmpa-et-con .cmpa-con:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:4px 0 4px!important}
-@media (max-width:900px){html body .vista[data-ruta="/operacion"] .cmpa-dos:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-lista:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-et-a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) 40px!important}
+@media (max-width:900px){html body .vista[data-ruta="/operacion"] .cmpa-et-a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) 40px!important}
 html body .vista[data-ruta="/operacion"] .cmpa-et-b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:1 / -1!important;grid-row:2!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) 16px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-m:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-chip:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:1!important}
-html body .vista[data-ruta="/operacion"] .cmpa-con-f:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:2!important;grid-row:1 / 4!important}
 }
 html body .vista[data-ruta="/operacion"] .cmp-sel-b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){text-align:left!important}
-html body .vista[data-ruta="/operacion"] .cmpa-vacio:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;padding:12px 16px!important;border:1px solid #B0D5BC!important;border-radius:8px!important;background:#EFF5F1!important;font-size:14px!important;line-height:20px!important;color:#004F26!important}
-html body .vista[data-ruta="/operacion"] .cmpa-vacio .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{color:#00763F!important;font-size:20px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-vacio-in:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:4px 0!important}
-html body .vista[data-ruta="/operacion"] .cmpa-vacio:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;padding:12px 16px!important;border:1px solid #B0D5BC!important;border-radius:8px!important;background:#EFF5F1!important;font-size:14px!important;line-height:20px!important;color:#004F26!important}
-html body .vista[data-ruta="/operacion"] .cmpa-vacio .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{color:#00763F!important;font-size:20px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-vacio-in:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:4px 0!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u-k:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;min-width:0!important}
-html body .vista[data-ruta="/operacion"] .cmpa-tip:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative!important}
-html body .vista[data-ruta="/operacion"] .cmpa-tt:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:absolute!important;left:0!important;bottom:calc(100% + 6px)!important;z-index:20!important;width:max-content!important;max-width:280px!important;padding:4px 8px!important;border-radius:4px!important;background:#100F0F!important;color:#fff!important;font-size:12px!important;line-height:16px!important;font-weight:400!important;white-space:normal!important;text-decoration:none!important;pointer-events:none!important;opacity:0!important;visibility:hidden!important;transition:opacity var(--pc-rap) var(--pc-curva)!important}
-html body .vista[data-ruta="/operacion"] .cmpa-tip:hover .cmpa-tt:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tip:focus-visible .cmpa-tt:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){opacity:1!important;visibility:visible!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u-nom:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:none!important;font-size:12px!important;line-height:16px!important;color:var(--pc-tx2)!important}
-@media (hover:none){html body .vista[data-ruta="/operacion"] .cmpa-tt:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:none!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u-nom:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
- }
-@media (prefers-reduced-motion:reduce){html body .vista[data-ruta="/operacion"] .cmpa-tt:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){transition:none!important}
- }
-@media (hover:none){html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) !important;gap:2px !important;padding:4px 0!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u + .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){border-top:1px solid #F3F3F3!important}
- }
-html body .vista[data-ruta="/operacion"] .cmpa-pend:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;gap:8px!important;align-items:flex-start!important;padding-top:16px!important;border-top:1px solid #E4E4E4!important}
-html body .vista[data-ruta="/operacion"] .cmpa-b .cmpa-pend:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){padding-top:0!important;border-top:0!important}
-html body .vista[data-ruta="/operacion"] .cmpa-us-2:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 32px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:100px minmax(0,1fr) !important}
 html body .vista[data-ruta="/operacion"] .cmpa-tit a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:var(--pc-link)!important;text-underline-offset:3px!important}
 html body .vista[data-ruta="/operacion"] .cmpa-et-nada:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0 0 4px 32px!important;font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
-@media (max-width:900px){html body .vista[data-ruta="/operacion"] .cmpa-us-2:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr)!important}
- }
-@media (hover:none){html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr) !important}
- }
+html body .vista[data-ruta="/operacion"] .cmpa-e-curso:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#007EB6!important}
+html body .vista[data-ruta="/operacion"] .cmpa-e-futuro:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#919193!important}
+html body .vista[data-ruta="/operacion"] .cmpa-ie:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-flex!important;flex:none!important;color:#5C5A5A!important}
+html body .vista[data-ruta="/operacion"] .cmpa-ie .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-ie .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{width:20px!important;height:20px!important;font-size:20px!important;color:inherit!important}
+html body .vista[data-ruta="/operacion"] .cmpa-e-hecho-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#004E70!important}
+html body .vista[data-ruta="/operacion"] .cmpa-e-curso-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#007EB6!important}
+html body .vista[data-ruta="/operacion"] .cmpa-e-mal-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#B3263A!important}
+html body .vista[data-ruta="/operacion"] .cmpa-e-futuro-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#6F6E6E!important}
+html body .vista[data-ruta="/operacion"] .cmpa-ley li:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-flex!important;align-items:center!important;gap:6px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-pend:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;gap:8px!important;align-items:flex-start!important;padding-top:16px!important;border-top:1px solid #E4E4E4!important}
+html body .vista[data-ruta="/operacion"] .cmpa-b .cmpa-pend:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){padding-top:0!important;border-top:0!important}
+html body .vista[data-ruta="/operacion"] .cmpa-tot:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:400!important;color:var(--pc-tx2)!important}
 html body .vista[data-ruta="/operacion"] .cmpa-tw:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:100%!important}
-html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:120px!important}
-html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:38%!important}
-html body .vista[data-ruta="/operacion"] .cmpa-tabla td .pc-v-mal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td .pc-v-pronto:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:600!important}
-@media (max-width:900px){html body .vista[data-ruta="/operacion"] .cmpa-tabla th:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:auto !important}
- }
-@media (max-width:900px){html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:auto !important}
- }
+html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:200px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:150px!important;white-space:nowrap!important}
+html body .vista[data-ruta="/operacion"] .cmpa-q:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;align-items:flex-start!important;gap:12px!important;min-width:0!important}
+html body .vista[data-ruta="/operacion"] .cmpa-q-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;min-width:0!important}
+html body .vista[data-ruta="/operacion"] .cmpa-halo:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-grid!important;place-items:center!important;flex:none!important;width:36px!important;height:36px!important;margin-top:2px!important;border-radius:50%!important}
+html body .vista[data-ruta="/operacion"] .cmpa-halo .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-halo .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{width:20px!important;height:20px!important;font-size:20px!important;color:inherit!important}
+html body .vista[data-ruta="/operacion"] .cmpa-h-mal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#FCF0F0!important;color:#B3263A!important}
+html body .vista[data-ruta="/operacion"] .cmpa-h-pronto:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#F9F3E7!important;color:#8A5300!important}
+html body .vista[data-ruta="/operacion"] .cmpa-h-luego:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#EDF5FA!important;color:#00629D!important}
+html body .vista[data-ruta="/operacion"] .cmpa-q-a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-link)!important;text-decoration:underline!important;text-underline-offset:3px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-q-a:focus-visible:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){outline:2px solid #007EB6!important;outline-offset:2px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-q-n:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
+html body .vista[data-ruta="/operacion"] .cmpa-q-n b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:600!important;white-space:nowrap!important}
+html body .vista[data-ruta="/operacion"] .cmpa-c-mal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-c-pronto:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-c-luego:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-tx)!important}
+html body .vista[data-ruta="/operacion"] .cmpa-c-mal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#B3263A!important}
+html body .vista[data-ruta="/operacion"] .cmpa-c-pronto:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){color:#8A5300!important}
+html body .vista[data-ruta="/operacion"] .cmpa-fec:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important;font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
+html body .vista[data-ruta="/operacion"] .cmpa-nada:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;font-size:14px!important;line-height:20px!important;color:#00763F!important}
+html body .vista[data-ruta="/operacion"] .cmpa-us:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){list-style:none!important;margin:4px 0 8px 36px!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid!important;grid-template-columns:minmax(0,1fr) 200px!important;gap:16px!important;align-items:start!important}
+html body .vista[data-ruta="/operacion"] .cmpa-et-a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:20px 180px minmax(0,1fr) 40px!important}
 html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39):not(#z40):not(#z41):not(#z42):not(#z43):not(#z44):not(#z45):not(#z46):not(#z47):not(#z48):not(#z49):not(#z50):not(#z51):not(#z52):not(#z53):not(#z54):not(#z55):not(#z56):not(#z57):not(#z58):not(#z59):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){vertical-align:middle !important}
+@media (max-width:900px){html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(2):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla th:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .cmpa-tabla td:nth-child(3):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){width:auto !important}
+html body .vista[data-ruta="/operacion"] .cmpa-et-a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:20px minmax(0,1fr) 40px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-u:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr)!important;gap:2px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-u-c:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){padding-left:48px!important}
+html body .vista[data-ruta="/operacion"] .cmpa-us:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin-left:0!important}
+}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-an:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid!important;grid-template-columns:320px minmax(0,1fr)!important;gap:40px!important;align-items:center!important;padding:32px !important;border:0!important;background:none!important;color:var(--pc-tx)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-fig:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative!important;width:100%!important;max-width:320px!important;margin:0 auto!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-fig svg:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important;width:100%!important;height:auto!important;overflow:visible!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-t0:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){fill:none!important;stroke:#DFE9EF!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-nulo:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){stroke-dasharray:4 8!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-arc:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){fill:none!important;stroke-linecap:round!important;transition:opacity 180ms!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-arc.cmpb-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){stroke:#14A38B!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-arc.cmpb-dinero:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){stroke:#0A5FB0!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-arc.cmpb-tiempo:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){stroke:#4F5963!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-hoy:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){stroke:#004E70!important;stroke-width:2!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-hoy-t:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){fill:#004E70!important;font-size:14px!important;font-weight:600!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-cen:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;margin:0 !important;text-align:center!important;pointer-events:none!important;color:var(--pc-tx)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-cen b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:32px!important;line-height:36px!important;font-weight:700!important;color:var(--pc-oc)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-cen span:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:18px!important;color:var(--pc-tx2)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-lado:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){min-width:0!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-h:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0 0 8px !important;font-size:18px!important;line-height:26px!important;font-weight:600!important;color:var(--pc-tx)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-l:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){list-style:none!important;margin:0!important;padding:0!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-f:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;gap:4px 16px!important;align-items:start!important;padding:16px 0!important;transition:opacity 180ms!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-f + .cmpb-f:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){border-top:1px solid #DCE6EC!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ic:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-grid!important;place-items:center!important;width:40px!important;height:40px!important;border-radius:50%!important;color:#fff!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ic .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ic .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{width:20px!important;height:20px!important;font-size:20px!important;color:inherit!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ic-meta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#14A38B!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ic-dinero:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#0A5FB0!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ic-tiempo:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){background:#4F5963!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-tx:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-n:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0 !important;font-size:16px!important;line-height:24px!important;font-weight:600!important;color:var(--pc-tx)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-n b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-weight:700!important;margin-left:4px!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-d:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0 !important;font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-falta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin:0 !important;text-align:right!important;color:var(--pc-tx)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-falta b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important;font-size:20px!important;line-height:28px!important;font-weight:700!important;color:var(--pc-oc)!important;white-space:nowrap!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-falta span:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:4px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:var(--pc-link)!important;text-decoration:underline!important;text-underline-offset:3px!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ir .pc-ico:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{font-size:16px!important;color:var(--pc-link)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-ir:focus-visible:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){outline:2px solid #007EB6!important;outline-offset:3px!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-an[data-foco="meta"] [data-cmpb]:not([data-cmpb="meta"]):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){opacity:.35!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-an[data-foco="dinero"] [data-cmpb]:not([data-cmpb="dinero"]):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){opacity:.35!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-an[data-foco="tiempo"] [data-cmpb]:not([data-cmpb="tiempo"]):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){opacity:.35!important}
+@keyframes cmpb-traza{from{stroke-dasharray:0 var(--c)}}
+@media (prefers-reduced-motion:no-preference){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-entra .cmpb-arc:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){animation:cmpb-traza 900ms cubic-bezier(.2,0,0,1) backwards!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-entra .cmpb-dinero:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){animation-delay:120ms!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-entra .cmpb-tiempo:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){animation-delay:240ms!important}
+}
+@media (max-width:900px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-an:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:minmax(0,1fr)!important;gap:24px!important;padding:24px 20px !important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-fig:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){max-width:260px!important}
+}
+@media (max-width:600px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-f:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:40px minmax(0,1fr)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-falta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:2!important;text-align:left!important;margin-top:4px !important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-falta b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){white-space:normal!important;font-size:18px!important;line-height:26px!important}
+}
+html body .vista[data-ruta="/operacion"] .cmpa-ley a:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline!important;padding:6px 0!important}
+html body .vista[data-ruta="/operacion"] .cmpa-ley li:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){min-height:32px!important}
+@media (min-width:721px) and (min-height:481px){aside.lateral:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){overflow:hidden!important}
+aside.lateral > div.pc-menu-zona:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex:0 1 auto!important;min-height:0!important}
+html body aside.lateral > div.pc-menu-zona:not([hidden]):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:flex!important;flex-direction:column!important}
+aside.lateral > div.pc-menu-zona > *:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex:none!important}
+aside.lateral > div.pc-menu-zona > ul.principal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex:0 1 auto!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;flex-wrap:nowrap!important}
+aside.lateral > div.pc-menu-zona > ul.principal > li:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex:none!important}
+aside.lateral > .lat-pie:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){flex:none!important}
+.pc-menu-zona.hay-arriba > ul.principal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){box-shadow:inset 0 1px 0 #E4E4E4!important}
+.pc-menu-zona.hay-abajo > ul.principal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent)!important;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)!important}
+.pc-menu-zona.pc-con-barra:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative!important;timeline-scope:--pc-menu!important}
+.pc-menu-zona.pc-con-barra > ul.principal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){scrollbar-width:none!important;scroll-timeline:--pc-menu block!important}
+.pc-menu-zona.pc-con-barra > ul.principal:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::-webkit-scrollbar{display:none!important;width:0!important}
+.pc-barra-menu:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:absolute!important;right:-8px!important;z-index:3!important;width:16px!important;opacity:0!important;pointer-events:none!important;touch-action:none!important;transition:opacity 240ms ease!important;will-change:transform!important}
+.pc-barra-menu:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{content:""!important;position:absolute!important;top:0!important;bottom:0!important;right:2px!important;width:6px!important;border-radius:999px!important;background:#8E8D8D!important;transition:width 140ms ease,background-color 140ms ease!important}
+.pc-barra-menu.se-ve:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){opacity:1!important;pointer-events:auto!important;transition-duration:120ms!important}
+.pc-barra-menu.se-ve:hover:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before,.pc-barra-menu.tomada:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{width:10px!important;background:#5C5A5A!important}
+}
+@media (max-width:720px), (max-height:480px){.pc-barra-menu:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:none!important}
+ }
+@keyframes pc-barra-menu{from{transform:translateY(0)}to{transform:translateY(var(--rec))}}
+@supports (animation-timeline:scroll()){.pc-menu-zona .pc-barra-menu:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){animation:pc-barra-menu linear both !important;animation-timeline:--pc-menu !important}
+ }
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-n b:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){white-space:nowrap!important}
+@media (min-width:901px) and (max-width:1279px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-an:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:260px minmax(0,1fr)!important;gap:32px!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-f:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-columns:40px minmax(0,1fr)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) .cmpb-falta:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-column:2!important;text-align:left!important;margin-top:4px !important}
+}
+html body .vista[data-ruta="/operacion"] #pc-f-res:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){scroll-margin-top:66px!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{content:""!important;grid-area:av-start / 1 / ia-end / -1!important;align-self:stretch!important;border:1px solid #D6E7F3!important;border-radius:var(--pc-r)!important;background:linear-gradient(180deg,#EDF5FA 0,#F7FBFD 260px,#fff 460px)!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) > .pc-ia-p:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative!important;margin:0 !important;padding:0 24px 16px 20px !important;border:0 !important;background:none !important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) > .pc-ia-p:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{content:""!important;position:absolute!important;left:1px!important;right:1px!important;top:-12px!important;border-top:1px solid #DCE6EC!important}
+html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5) > .pc-avance:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative!important}
+.pc-ia-asoma:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:none!important;margin:0 0 4px 44px!important;font-size:14px!important;line-height:20px!important;color:var(--pc-tx2)!important}
+.pc-ia-listo .pc-ia-h:has([aria-expanded="false"]) ~ .pc-ia-asoma:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:block!important}
+@media (max-width:720px){.pc-ia-asoma:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){margin-left:8px!important}
+ }
+@media (max-width:900px){html body .vista[data-ruta="/operacion"] .pc-esop.cmp-b:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){grid-template-areas:"obj" "meta" "av" "ia" "pie" !important;row-gap:24px !important}
+ }
+html body .vista a .ir-abrir:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:inline-block !important;text-decoration:none !important}
+html body .vista a.r2-id:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista[data-ruta="/plan"] a.r2-id:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){text-decoration:none !important}
+html body .vista a.r2-id:not(.c5-id-nom) .id-proc:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11),html body .vista a.r2-id.c5-id-nom .c5-nom:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){text-decoration:underline !important;text-underline-offset:3px !important}
+html body .vista button.enlace-boton[data-abrir="comentarios-dialogo"]:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){position:relative !important;padding-left:20px !important}
+html body .vista button.enlace-boton[data-abrir="comentarios-dialogo"]:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11)::before{position:absolute !important;left:0 !important;top:50% !important;transform:translateY(-50%) !important;margin:0 !important}
+html body .vista[data-ruta="/operacion"] .cmpr-a .cmpr-gb[aria-expanded="true"] .cmpr-gres:not(#pc0):not(#pc1):not(#pc2):not(#pc3):not(#pc4):not(#pc5):not(#pc6):not(#pc7):not(#pc8):not(#pc9):not(#pc10):not(#pc11){display:none!important}
 </style>
 <script id="pc-app">(function() {
   "use strict";
@@ -13438,7 +13436,7 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
   }
   function misTareas() {
     return TAREAS.filter(function(t) {
-      return esMia(t.op) && !(t.plan && planEnviado());
+      return esMia(t.op) && !(t.plan && planEnviado()) && !(t.id === "t2" && S.enmFirmada);
     }).sort(function(a, b) {
       return (a.vence || "9999") < (b.vence || "9999") ? -1 : 1;
     });
@@ -13885,7 +13883,7 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
     var f = S.iaFase, ab = f === "listo" && S.iaAb;
     var angosto = window.matchMedia && matchMedia("(max-width:900px)").matches;
     z.className = "pc-ia-p pc-ia-" + f;
-    z.innerHTML = '<h2 class="pc-ia-h" id="pc-t-resumen"><button type="button" class="pc-ia-b" data-pc-ia aria-expanded="' + ab + '" aria-controls="pc-ia-cu"' + (f !== "listo" ? ' aria-disabled="true"' : "") + ">" + ico("chevron_right", "pc-blq-f") + '<span class="pc-ia-est" aria-hidden="true"><i>' + ico("auto_awesome") + "</i><i>" + ico("auto_awesome") + "</i><i>" + ico("auto_awesome") + '</i></span><span class="pc-ia-t">Resumen generado por IA</span></button></h2><p class="pc-ia-proc" aria-live="polite">' + (f === "procesando" ? "Procesando resumen…" : f === "cargando" ? "Preparando el resumen de los últimos 180 días…" : "") + '</p><div class="pc-ia-cu" id="pc-ia-cu"' + (ab ? "" : " hidden") + ">" + nota() + '<p class="pc-ia-de">Últimos 180 días</p><div class="r4-ia-izq"><p class="pc-res-txt">' + esc(R.texto) + '</p><p class="pc-res-pie">' + ico("info") + "<span>Basado en " + R.fuentes.length + " eventos de la actividad de la operación. Actualizado el " + fechaLarga(AYER) + '. Puede tener errores u omitir contexto: revísalo antes de usarlo.</span></p></div><div class="pc-res-lado"><div class="pc-fuentes"><button type="button" class="pc-plegar" data-pc-plegar="pc-fuentes-l" aria-expanded="' + !angosto + '" aria-controls="pc-fuentes-l">' + ico("chevron_right", "pc-sum-f") + "Fuentes (" + R.fuentes.length + ')</button><ul id="pc-fuentes-l"' + (angosto ? " hidden" : "") + ">" + R.fuentes.map(function(x) {
+    z.innerHTML = '<h2 class="pc-ia-h" id="pc-t-resumen"><button type="button" class="pc-ia-b" data-pc-ia aria-expanded="' + ab + '" aria-controls="pc-ia-cu"' + (f !== "listo" ? ' aria-disabled="true"' : "") + ">" + ico("chevron_right", "pc-blq-f") + '<span class="pc-ia-est" aria-hidden="true"><i>' + ico("auto_awesome") + "</i><i>" + ico("auto_awesome") + "</i><i>" + ico("auto_awesome") + '</i></span><span class="pc-ia-t">Resumen generado por IA</span></button></h2><p class="pc-ia-proc" aria-live="polite">' + (f === "procesando" ? "Procesando resumen…" : f === "cargando" ? "Preparando el resumen de los últimos 180 días…" : "") + '</p><p class="pc-ia-asoma">' + esc(R.texto.split(". ")[0]) + '.</p><div class="pc-ia-cu" id="pc-ia-cu"' + (ab ? "" : " hidden") + ">" + nota() + '<p class="pc-ia-de">Últimos 180 días</p><div class="r4-ia-izq"><p class="pc-res-txt">' + esc(R.texto) + '</p><p class="pc-res-pie">' + ico("info") + "<span>Basado en " + R.fuentes.length + " eventos de la actividad de la operación. Actualizado el " + fechaLarga(AYER) + '. Puede tener errores u omitir contexto: revísalo antes de usarlo.</span></p></div><div class="pc-res-lado"><div class="pc-fuentes"><button type="button" class="pc-plegar" data-pc-plegar="pc-fuentes-l" aria-expanded="' + !angosto + '" aria-controls="pc-fuentes-l">' + ico("chevron_right", "pc-sum-f") + "Fuentes (" + R.fuentes.length + ')</button><ul id="pc-fuentes-l"' + (angosto ? " hidden" : "") + ">" + R.fuentes.map(function(x) {
       return '<li><span class="pc-f-d">' + x[0] + "</span><span>" + esc(x[1]) + ' <span class="pc-tenue">(' + x[2] + ")</span></span></li>";
     }).join("") + "</ul></div></div></div>";
   }
@@ -14409,38 +14407,79 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
   function cmpaN(c, x) {
     return c ? c[x[0]] || 0 : x[1];
   }
-  function cmpaNom(id) {
-    var P = window.__PROCS || [], x = P.filter(function(r) {
-      return r[0] === id;
-    })[0];
-    return x ? x[1] : "";
-  }
-  function cmpaUrg(a) {
-    var nom = cmpaNom(a[0]), tid = "cmpa-tt-" + a[0];
-    return '<li class="cmpa-u"><span class="cmpa-u-k"><a class="cmpa-u-cod' + (nom ? " cmpa-tip" : "") + '" href="#/documentos"' + (nom ? ' aria-describedby="' + tid + '"' : "") + ">" + a[0] + (nom ? '<span class="cmpa-tt" role="tooltip" id="' + tid + '">' + esc(nom) + "</span>" : "") + "</a>" + (nom ? '<span class="cmpa-u-nom" aria-hidden="true">' + esc(nom) + "</span>" : "") + '</span><span class="' + (a[2] ? "pc-v-mal" : "pc-v-pronto") + '">' + a[1] + "</span></li>";
-  }
-  function cmpaContrato() {
-    return '<a class="cmpa-con" href="#/detalle-contrato"><span class="cmpa-con-t"><span class="pc-op-cod">PP-001-C01</span><span class="cmpa-con-n">Construcción del parque lineal, tramo 2 · Constructora Ejemplo S.A.</span></span><span class="cmpa-con-m">' + monto(225e4) + " → <b>" + monto(243e4) + '</b></span><span class="cmpa-chip">Enmienda por firmar</span>' + ico("chevron_right", "cmpa-con-f") + "</a>";
-  }
+  var PENDIENTES = [
+    { id: "PP-001", que: "Completar el reporte de evaluación", vence: "2026-11-22", href: "#/documentos" },
+    { id: "PP-005", que: "Publicar el aviso", vence: "2026-11-24", href: "#/documentos" },
+    { id: "PP-002", que: "Firmar el contrato", vence: "2026-11-29", href: "#/documentos" },
+    {
+      id: "PP-001-C01",
+      que: "Firmar la enmienda 2 (ampliación de plazo)",
+      req: "Firma de la enmienda 2",
+      vence: "2026-11-30",
+      href: "#/detalle-contrato",
+      contrato: true,
+      nom: "Construcción del parque lineal, tramo 2 · Constructora Ejemplo S.A.",
+      monto: "USD 2.430.000"
+    },
+    { id: "PP-003", que: "Pagar el anticipo", vence: "2026-12-07", href: "#/documentos" }
+  ];
+  var CMPA_FILAS = 5;
   function cmpaHayEnm() {
-    return !/[?&]enmienda=no\b/.test(location.search);
+    return !S.enmFirmada && !/[?&]enmienda=no\b/.test(location.search);
   }
-  function cmpaSinEnm(nCon) {
-    return '<div class="cmpa-vacio">' + ico("check_circle", "cmpa-ok") + '<span>Ningún contrato tiene una enmienda por firmar.</span></div><a class="pc-btn-link" href="#/seguimiento">Ver los ' + nCon + " contratos en ejecución en Seguimiento" + ico("chevron_right") + "</a>";
-  }
-  function cmpaUrgCon() {
-    var nom = "Construcción del parque lineal, tramo 2 · Constructora Ejemplo S.A.";
-    return '<li class="cmpa-u"><span class="cmpa-u-k"><a class="cmpa-u-cod cmpa-tip" href="#/detalle-contrato" aria-describedby="cmpa-tt-c01">PP-001-C01<span class="cmpa-tt" role="tooltip" id="cmpa-tt-c01">' + esc(nom) + '</span></a><span class="cmpa-u-nom" aria-hidden="true">' + esc(nom) + '</span></span><span class="pc-v-pronto">enmienda por firmar (' + monto(225e4) + " → " + monto(243e4) + ")</span></li>";
-  }
-  function cmpaTabla(hay) {
-    var filas = PLAN.atender.map(function(a) {
-      return ["Proceso", a[0], cmpaNom(a[0]), a[1], a[2] ? "pc-v-mal" : "pc-v-pronto", "#/documentos"];
+  function pendientes() {
+    return PENDIENTES.filter(function(x) {
+      return !x.contrato || cmpaHayEnm();
+    }).map(function(x) {
+      var P = (window.__PROCS || []).filter(function(r) {
+        return r[0] === x.id;
+      })[0], n = x.vence ? Math.round((dia(x.vence) - HOY) / 864e5) : null;
+      return {
+        id: x.id,
+        que: x.que,
+        req: x.req,
+        href: x.href,
+        contrato: x.contrato,
+        vence: x.vence,
+        dias: n,
+        nom: x.nom || (P ? P[1] : ""),
+        monto: x.monto || (P ? "USD " + P[3].replace(/,00$/, "") : ""),
+        u: n === null ? "luego" : n < 0 ? "mal" : n <= 7 ? "pronto" : "luego",
+        cuando: n === null ? "Sin fecha límite" : n < -1 ? "Venció hace " + -n + " días" : n === -1 ? "Venció ayer" : n === 0 ? "Vence hoy" : n === 1 ? "Vence mañana" : "Vence en " + n + " días"
+      };
+    }).sort(function(a, b) {
+      return (a.vence || "9999") < (b.vence || "9999") ? -1 : 1;
     });
-    if (hay) filas.push(["Contrato", "PP-001-C01", "Construcción del parque lineal, tramo 2 · Constructora Ejemplo S.A.", "enmienda por firmar (" + monto(225e4) + " → " + monto(243e4) + ")", "pc-v-pronto", "#/detalle-contrato"]);
-    return '<div class="pc-tabla-w cmpa-tw"><table class="pc-tabla pc-reflujo cmpa-tabla"><caption class="pc-sr">Qué atender primero</caption><thead><tr><th scope="col">Proceso o contrato</th><th scope="col">Qué falta</th><th scope="col">Tipo</th></tr></thead><tbody>' + filas.map(function(f) {
-      return '<tr><td data-l="Proceso o contrato"><a class="pc-con-a" href="' + f[5] + '"><span class="pc-op-cod">' + f[1] + '</span> <span class="pc-op-nom">' + esc(f[2]) + '</span></a></td><td data-l="Qué falta"><span class="' + f[4] + '">' + f[3].charAt(0).toUpperCase() + f[3].slice(1) + '</span></td><td data-l="Tipo">' + f[0] + "</td></tr>";
-    }).join("") + "</tbody></table></div>";
   }
+  var CMPA_URG = { mal: "error", pronto: "schedule", luego: "event" };
+  function cmpaFecha(x) {
+    if (!x.vence) return "";
+    var d = dia(x.vence);
+    return d.getDate() + " " + ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][d.getMonth()] + " " + d.getFullYear();
+  }
+  function cmpaQue(x) {
+    return '<div class="cmpa-q"><span class="cmpa-halo cmpa-h-' + x.u + '" aria-hidden="true">' + ico(CMPA_URG[x.u]) + '</span><div class="cmpa-q-t"><a class="cmpa-q-a" href="' + x.href + '">' + esc(x.que) + '</a><span class="cmpa-q-n"><b>' + x.id + "</b> · " + esc(x.nom) + "</span></div></div>";
+  }
+  function cmpaCuando(x) {
+    return '<span class="cmpa-c-' + x.u + '">' + x.cuando + "</span>" + (x.vence ? '<span class="cmpa-fec">' + cmpaFecha(x) + "</span>" : "");
+  }
+  function cmpaLi(x) {
+    return '<li class="cmpa-u">' + cmpaQue(x) + '<div class="cmpa-u-c">' + cmpaCuando(x) + "</div></li>";
+  }
+  function cmpaPend(idH, tit) {
+    var T = pendientes(), V = T.slice(0, CMPA_FILAS), mas = T.length > V.length;
+    if (!T.length) return '<section class="cmpa-pend" aria-labelledby="' + idH + '"><h3 id="' + idH + '" class="cmpa-h">' + tit + '</h3><p class="cmpa-nada">' + ico("check_circle") + "Estás al día: nada por atender.</p></section>";
+    return '<section class="cmpa-pend" aria-labelledby="' + idH + '"><h3 id="' + idH + '" class="cmpa-h">' + tit + ' <span class="cmpa-tot">' + (mas ? V.length + " de " + T.length + " pendientes" : T.length + (T.length === 1 ? " pendiente" : " pendientes")) + '</span></h3><div class="pc-tabla-w cmpa-tw"><table class="pc-tabla pc-reflujo cmpa-tabla"><caption class="pc-sr">' + tit + ', de lo más urgente a lo menos urgente</caption><thead><tr><th scope="col">Qué hacer</th><th scope="col">Fecha límite</th><th scope="col" class="pc-num">Monto</th></tr></thead><tbody>' + V.map(function(x) {
+      return '<tr><td data-l="Qué hacer">' + cmpaQue(x) + '</td><td data-l="Fecha límite">' + cmpaCuando(x) + '</td><td data-l="Monto" class="pc-num">' + x.monto + "</td></tr>";
+    }).join("") + '</tbody></table></div><a class="pc-btn-link" href="#/seguimiento">' + (mas ? "Ver los " + T.length + " en Seguimiento" : "Ver en Seguimiento") + ico("chevron_right") + "</a></section>";
+  }
+  document.addEventListener("click", function(e) {
+    if (e.target.closest && e.target.closest("#c6-dlg-firmar [data-c6-ok]")) {
+      S.enmFirmada = true;
+      setTimeout(todo, 0);
+    }
+  });
+  var CMPA_ICO = { hecho: "check_circle", actual: "pending", mal: "error", futuro: "radio_button_unchecked" };
   function cmpaCuerpo(L, c, est2) {
     var tot = PLAN.puntos.reduce(function(s2, x) {
       return s2 + cmpaN(c, x);
@@ -14448,8 +14487,10 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
     var nCon = window.__PROCS && window.R10_FILTRO ? window.__PROCS.filter(function(p) {
       return window.R10_FILTRO("Contratos en ejecución", p);
     }).length : 7;
-    var hay = cmpaHayEnm(), pend = PLAN.atender.map(cmpaUrg).join("") + (hay ? cmpaUrgCon() : ""), nPend = PLAN.atender.length + (hay ? 1 : 0);
     var conL = '<a href="#/seguimiento">' + nCon + " contratos en ejecución</a>";
+    var icoE = function(x) {
+      return '<span class="cmpa-ie ' + CMPA_ETAPA[x[2]] + '-t" aria-hidden="true">' + ico(CMPA_ICO[x[2]]) + "</span>";
+    };
     if (L === "a") {
       var barra = '<div class="cmpa-barra" role="img" aria-label="' + esc(PLAN.puntos.map(function(x) {
         return cmpaN(c, x) + " " + x[0].toLowerCase();
@@ -14458,23 +14499,54 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
         return n ? '<i class="' + CMPA_ETAPA[x[2]] + '" style="flex-grow:' + n + '"></i>' : "";
       }).join("") + "</div>";
       var ley = '<ul class="cmpa-ley" aria-label="Procesos del plan por etapa">' + PLAN.puntos.map(function(x) {
-        return '<li><a href="#/plan" data-pc-etapa="' + esc(x[0]) + '"><i class="' + CMPA_ETAPA[x[2]] + '" aria-hidden="true"></i><b>' + cmpaN(c, x) + "</b> " + x[0] + "</a></li>";
+        return "<li>" + icoE(x) + '<a href="#/plan" data-pc-etapa="' + esc(x[0]) + '"><b>' + cmpaN(c, x) + "</b> " + x[0] + "</a></li>";
       }).join("") + "</ul>";
-      return '<div class="cmpa cmpa-a"><p class="cmpa-tit">Plan ' + est2 + " · <b>" + tot + " procesos</b> · " + conL + "</p>" + barra + ley + '<section class="cmpa-pend" aria-labelledby="cmpa-a-u"><h3 id="cmpa-a-u" class="cmpa-h">Qué atender primero <span class="cmpa-cuenta cmpa-cuenta-mal">' + nPend + "</span></h3>" + cmpaTabla(hay) + '<a class="pc-btn-link" href="#/seguimiento">Ver todo en Seguimiento' + ico("chevron_right") + "</a></section></div>";
+      return '<div class="cmpa cmpa-a"><p class="cmpa-tit">Plan ' + est2 + " · <b>" + tot + " procesos</b> · " + conL + "</p>" + barra + ley + cmpaPend("cmpa-a-u", "Qué atender primero") + "</div>";
     }
     if (L === "b") {
       var etapas = PLAN.puntos.map(function(x) {
         return '<a href="#/plan" data-pc-etapa="' + esc(x[0]) + '" class="' + (x[2] === "mal" ? "pc-v-mal" : "") + '"><b>' + cmpaN(c, x) + "</b> " + x[0].toLowerCase() + "</a>";
       }).join('<span aria-hidden="true"> · </span>');
-      return '<div class="cmpa cmpa-b"><section class="cmpa-pend" aria-labelledby="cmpa-b-u"><h3 id="cmpa-b-u" class="cmpa-h">Requiere tu atención <span class="cmpa-cuenta cmpa-cuenta-mal">' + nPend + "</span></h3>" + cmpaTabla(hay) + '</section><p class="cmpa-linea">Plan ' + est2 + " · " + tot + " procesos: " + etapas + " · " + conL + "</p></div>";
+      return '<div class="cmpa cmpa-b">' + cmpaPend("cmpa-b-u", "Requiere tu atención") + '<p class="cmpa-linea">Plan ' + est2 + " · " + tot + " procesos: " + etapas + " · " + conL + "</p></div>";
     }
+    var V = pendientes().slice(0, CMPA_FILAS), li = function(f) {
+      var us = V.filter(f);
+      return us.length ? '<ul class="cmpa-us">' + us.map(cmpaLi).join("") + "</ul>" : "";
+    };
     var fil = PLAN.puntos.map(function(x) {
-      var n = cmpaN(c, x), us = PLAN.atender.filter(function(a) {
-        return x[2] === "mal" ? a[2] : x[2] === "actual" ? !a[2] : false;
-      });
-      return '<li class="cmpa-et"><a class="cmpa-et-a" href="#/plan" data-pc-etapa="' + esc(x[0]) + '"><span class="cmpa-et-n">' + x[0] + '</span><span class="cmpa-et-b" aria-hidden="true"><i class="' + CMPA_ETAPA[x[2]] + '" style="width:' + Math.round(100 * n / tot) + '%"></i></span><b class="cmpa-et-c">' + n + "</b></a>" + (us.length ? '<ul class="cmpa-us cmpa-us-in">' + us.map(cmpaUrg).join("") + "</ul>" : "") + "</li>";
+      var n = cmpaN(c, x);
+      return '<li class="cmpa-et"><a class="cmpa-et-a" href="#/plan" data-pc-etapa="' + esc(x[0]) + '">' + icoE(x) + '<span class="cmpa-et-n">' + x[0] + '</span><span class="cmpa-et-b" aria-hidden="true"><i class="' + CMPA_ETAPA[x[2]] + '" style="width:' + Math.round(100 * n / tot) + '%"></i></span><b class="cmpa-et-c">' + n + "</b></a>" + li(function(u) {
+        return !u.contrato && (x[2] === "mal" ? u.u === "mal" : x[2] === "actual" && u.u !== "mal");
+      }) + "</li>";
     }).join("");
-    return '<div class="cmpa cmpa-c"><p class="cmpa-tit">Plan ' + est2 + " · <b>" + tot + ' procesos</b> por etapa · pulsa una para verlos en el plan</p><ul class="cmpa-ets">' + fil + '<li class="cmpa-et cmpa-et-con"><a class="cmpa-et-a" href="#/seguimiento"><span class="cmpa-et-n">Contratos en ejecución</span><span class="cmpa-et-b" aria-hidden="true"></span><b class="cmpa-et-c">' + nCon + "</b></a>" + (hay ? '<ul class="cmpa-us cmpa-us-in">' + cmpaUrgCon() + "</ul>" : '<p class="cmpa-et-nada">Ninguno tiene una enmienda por firmar.</p>') + "</li></ul></div>";
+    return '<div class="cmpa cmpa-c"><p class="cmpa-tit">Plan ' + est2 + " · <b>" + tot + ' procesos</b> por etapa · pulsa una para verlos en el plan</p><ul class="cmpa-ets">' + fil + '<li class="cmpa-et cmpa-et-con"><a class="cmpa-et-a" href="#/seguimiento"><span class="cmpa-ie" aria-hidden="true">' + ico("description") + '</span><span class="cmpa-et-n">Contratos en ejecución</span><span class="cmpa-et-b" aria-hidden="true"></span><b class="cmpa-et-c">' + nCon + "</b></a>" + (li(function(u) {
+      return u.contrato;
+    }) || '<p class="cmpa-et-nada">Ninguno tiene una enmienda por firmar.</p>') + "</li></ul></div>";
+  }
+  window.__segExtra = function() {
+    return pendientes().filter(function(x) {
+      return x.contrato;
+    }).length;
+  };
+  function segEnmienda() {
+    var tb = document.querySelector("#lista-seguimiento table tbody");
+    if (!tb || !tb.querySelector("td.r10-req")) return;
+    var fila = tb.querySelector("tr.c6-seg-con"), x = pendientes().filter(function(y) {
+      return y.contrato;
+    })[0];
+    if (!x) {
+      if (fila) fila.remove();
+      return;
+    }
+    if (!fila) {
+      fila = document.createElement("tr");
+      fila.className = "c6-seg-con";
+      fila.innerHTML = '<td data-etq="ID" class="pc-ident"><span class="id-proc">' + x.id + '</span></td><td data-etq="Nombre" class="nombre-proc pc-ancho"><a href="' + x.href + '" class="ir-proc"><span class="ir-nombre">Construcción del parque lineal, tramo 2 · Constructora Ejemplo <span class="r1-nw">S.A.<span class="ir-abrir" aria-hidden="true"></span></span></span><span class="ir-destino"> (abrir el contrato)</span></a></td><td class="r10-req" data-etq="Requiere"><b>' + x.req + '</b><br><span class="r10-req-cuando">' + x.cuando.charAt(0).toLowerCase() + x.cuando.slice(1) + '</span></td><td data-etq="Fecha límite" class="nw">' + cmpaFecha(x) + '</td><td data-etq="Acciones" class="pc-kebab-td"></td>';
+    }
+    var sig = [].filter.call(tb.querySelectorAll("tr:not(.det):not(.c6-seg-con)"), function(r) {
+      return /PP-003/.test(r.textContent);
+    })[0];
+    if (sig ? sig.previousElementSibling !== fila : !fila.isConnected) tb.insertBefore(fila, sig || null);
   }
   function pintarPlan(k, uno) {
     var z = $("#ficha-adq"), ir = '<a class="boton primario fg-ir pc-btn pc-btn-pri pc-btn-s" data-rec="ir-plan" href="#/plan">' + ico("shopping_cart") + "Ver plan de adquisiciones</a>";
@@ -17236,13 +17308,6 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
     else f.style.setProperty("display", "none", "important");
   });
   var CMP_ELEGIDA = "b";
-  function cmpRiesgo(dif) {
-    return dif <= 5 ? ["ok", "Al ritmo del plazo"] : dif <= 15 ? ["medio", "Riesgo medio · " + dif + " puntos por detrás del plazo"] : ["alto", "Riesgo alto · " + dif + " puntos por detrás del plazo"];
-  }
-  function cmpChip(dif) {
-    var r = cmpRiesgo(dif);
-    return '<span class="cmpb-est cmpb-est-' + r[0] + '">' + r[1] + "</span>";
-  }
   var CMP_SEL = "";
   var CMP_OPS = [["o", "Original"], ["a", "Franja de indicadores"], ["b", "Contra el plazo"], ["c", "Hoja de la operación"]];
   function cmpLetra() {
@@ -17318,21 +17383,38 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
       }).join("");
       av.innerHTML = '<h2 class="pc-sr">Avance de la operación</h2><article class="cmpa-t" aria-labelledby="cmpa-1"><h3 id="cmpa-1">' + ico("schedule") + 'Avance temporal</h3><p class="cmpa-big">' + o.plazo + ' %<span> del plazo</span></p><div class="cmp-barra" aria-hidden="true"><i style="width:' + o.plazo + '%"></i></div>' + (tm ? '<p class="cmpa-d">' + tm + "</p>" : "") + '</article><article class="cmpa-t" aria-labelledby="cmpa-2"><h3 id="cmpa-2">' + ico("payments") + 'Desembolsos</h3><p class="cmpa-big">' + p + ' %<span> desembolsado</span></p><div class="cmp-barra" aria-hidden="true"><i style="width:' + p + '%"></i></div><p class="cmpa-d">' + monto(o.desemb, o.moneda) + " de " + monto(o.aprob, o.moneda) + "</p></article>" + (mi ? '<article class="cmpa-t" aria-labelledby="cmpa-3"><h3 id="cmpa-3">' + ico("monitoring") + 'Meta del objetivo general</h3><p class="cmpa-big">' + mi.av + ' %<span> hacia la meta</span></p><div class="cmp-barra" aria-hidden="true"><i style="width:' + mi.av + '%"></i></div><p class="cmpa-d">' + esc(mi.x.n) + "</p>" + irInd + "</article>" : "");
     } else if (L === "b") {
-      var filaB = function(f, i2) {
-        var dif = i2 ? o.plazo - f[2] : 0;
-        return '<li class="' + f[4] + '"><div class="cmpb-cab"><span class="cmpb-n">' + ico(f[0]) + f[1] + '</span><span class="cmpb-v">' + f[2] + ' %</span></div><div class="cmpb-pista" aria-hidden="true"><i style="width:' + f[2] + '%"></i><b style="left:' + o.plazo + '%"></b></div><p class="cmpb-d">' + (f[3] || "") + (i2 ? cmpChip(dif) : "") + "</p></li>";
+      var falta = mi ? Math.abs(nro(mi.x.meta) - nro(mi.x.logrado)) : 0, pcU = mi && /%/.test(mi.x.meta), faltaT = String(Math.round(falta * 10) / 10).replace(".", ",");
+      var A3 = [
+        {
+          k: "meta",
+          i: "monitoring",
+          t: "Meta del objetivo general",
+          v: mi ? mi.av : null,
+          d: mi ? esc(mi.x.n) : MATRIZ[k] ? "Su indicador no tiene línea base, meta y logrado completos en la matriz de resultados." : "Esta operación no tiene la matriz de resultados cargada en el portal.",
+          l: mi ? "Va en " + esc(mi.x.logrado) + " de " + esc(mi.x.meta) + " · línea base " + esc(mi.x.base) : "",
+          f: mi ? [(falta === 1 ? "Falta " : "Faltan ") + faltaT + (pcU ? falta === 1 ? " punto" : " puntos" : " " + esc(mi.x.u)), "para la meta"] : ["Sin meta", "registrada"]
+        },
+        { k: "dinero", i: "payments", t: "Desembolsos", v: p, l: monto(o.desemb, o.moneda) + " de " + monto(o.aprob, o.moneda), f: ["Faltan " + monto(o.aprob - o.desemb, o.moneda), "por desembolsar"] },
+        { k: "tiempo", i: "schedule", t: "Tiempo transcurrido", v: o.plazo, l: tm || o.plazo + " % del plazo", f: o.meses ? ["Quedan " + (o.meses - o.hechos) + " meses", "de plazo"] : ["Queda el " + (100 - o.plazo) + " %", "del plazo"] }
+      ];
+      var RAD = { meta: [122, 24], dinero: [93, 16], tiempo: [69, 16] };
+      var pt = function(r, v) {
+        var g = v / 100 * 2 * Math.PI;
+        return [(160 + r * Math.sin(g)).toFixed(1), (160 - r * Math.cos(g)).toFixed(1)];
       };
-      if (mi) {
-        var difM = o.plazo - mi.av;
-        av.innerHTML = '<article class="cmpb cmpb-conmeta" aria-labelledby="cmpb-t"><h2 id="cmpb-t" class="cmpb-h">Avance de la operación</h2><div class="cmpb-meta cmpb-r-' + cmpRiesgo(difM)[0] + '"><div class="cmpb-cab"><span class="cmpb-n">' + ico("monitoring") + 'Meta del objetivo general</span><span class="cmpb-v">' + mi.av + ' %<span> hacia la meta</span></span></div><p class="cmpb-ind">' + esc(mi.x.n) + '</p><div class="cmpb-pista" aria-hidden="true"><i style="width:' + mi.av + '%"></i><b style="left:' + o.plazo + '%"></b></div><p class="cmpb-d"><span>' + esc(mi.x.logrado) + " logrado de " + esc(mi.x.meta) + " · línea base " + esc(mi.x.base) + "</span>" + cmpChip(difM) + "</p>" + irInd + '</div><h3 class="cmpb-sec">Dinero y tiempo, en la misma escala</h3><ul class="cmpb-l">' + [["payments", "Desembolsos", p, monto(o.desemb, o.moneda) + " de " + monto(o.aprob, o.moneda), ""], ["schedule", "Tiempo transcurrido", o.plazo, tm, "cmpb-plazo"]].map(function(f, i2) {
-          return filaB(f, f[4] ? 0 : 1);
-        }).join("") + "</ul></article>";
-      } else {
-        var sinM = MATRIZ[k] ? "Su indicador del objetivo general no tiene línea base, meta y logrado completos en la matriz de resultados." : "Esta operación no tiene la matriz de resultados cargada en el portal.";
-        av.innerHTML = '<article class="cmpb cmpb-conmeta" aria-labelledby="cmpb-t"><h2 id="cmpb-t" class="cmpb-h">Avance de la operación</h2><div class="cmpb-meta cmpb-r-vacia"><div class="cmpb-cab"><span class="cmpb-n">' + ico("monitoring") + 'Meta del objetivo general</span><span class="cmpb-v cmpb-v-vacia">Sin meta registrada</span></div><p class="cmpb-d"><span>' + sinM + '</span></p></div><h3 class="cmpb-sec">Dinero y tiempo, en la misma escala</h3><ul class="cmpb-l">' + [["payments", "Desembolsos", p, monto(o.desemb, o.moneda) + " de " + monto(o.aprob, o.moneda), ""], ["schedule", "Tiempo transcurrido", o.plazo, tm, "cmpb-plazo"]].map(function(f) {
-          return filaB(f, f[4] ? 0 : 1);
-        }).join("") + "</ul></article>";
-      }
+      var arcos = A3.map(function(x) {
+        var r = RAD[x.k][0], w = RAD[x.k][1], c = 2 * Math.PI * r;
+        return '<g class="cmpb-g" data-cmpb="' + x.k + '"><circle class="cmpb-t0' + (x.v === null ? " cmpb-nulo" : "") + '" cx="160" cy="160" r="' + r + '" stroke-width="' + w + '"/>' + (x.v ? '<circle class="cmpb-arc cmpb-' + x.k + '" cx="160" cy="160" r="' + r + '" stroke-width="' + w + '" stroke-dasharray="' + Math.max(0.1, c * x.v / 100 - w).toFixed(1) + " " + c.toFixed(1) + '" style="--c:' + c.toFixed(1) + '" transform="rotate(' + (-90 + 180 * w / c).toFixed(2) + ' 160 160)"/>' : "") + "</g>";
+      }).join("");
+      var h1 = pt(57, o.plazo), h2 = pt(140, o.plazo), h3 = pt(151, o.plazo);
+      S.cmpbVisto = S.cmpbVisto || {};
+      var nuevoA = !S.cmpbVisto[k];
+      S.cmpbVisto[k] = true;
+      av.innerHTML = '<article class="cmpb cmpb-an' + (nuevoA ? " cmpb-entra" : "") + '" aria-labelledby="cmpb-t"><div class="cmpb-fig"><svg viewBox="0 0 320 320" role="img" aria-label="' + esc(A3.map(function(x) {
+        return x.t + ": " + (x.v === null ? "sin dato" : x.v + " %");
+      }).join("; ")) + ". La línea marca hoy: " + o.plazo + ' % del plazo.">' + arcos + '<line class="cmpb-hoy" x1="' + h1[0] + '" y1="' + h1[1] + '" x2="' + h2[0] + '" y2="' + h2[1] + '"/><text class="cmpb-hoy-t" x="' + h3[0] + '" y="' + h3[1] + '" dominant-baseline="middle" text-anchor="' + (o.plazo > 52 && o.plazo < 98 ? "end" : o.plazo > 2 && o.plazo < 48 ? "start" : "middle") + '">Hoy</text></svg><p class="cmpb-cen" aria-hidden="true">' + (mi ? "<b>" + mi.av + " %</b><span>de la meta</span>" : "<span>Sin meta<br>registrada</span>") + '</p></div><div class="cmpb-lado"><h2 id="cmpb-t" class="cmpb-h">Avance de la operación</h2><ul class="cmpb-l">' + A3.map(function(x) {
+        return '<li class="cmpb-f" data-cmpb="' + x.k + '"><span class="cmpb-ic cmpb-ic-' + x.k + '" aria-hidden="true">' + ico(x.i) + '</span><div class="cmpb-tx"><p class="cmpb-n">' + x.t + (x.v === null ? "" : x.k === "meta" ? '<span class="pc-sr"> ' + x.v + " %</span>" : " <b>" + x.v + " %</b>") + "</p>" + (x.d ? '<p class="cmpb-d cmpb-ind">' + x.d + "</p>" : "") + (x.l ? '<p class="cmpb-d">' + x.l + "</p>" : "") + (x.k === "meta" && mi ? '<a class="cmpb-ir" href="#pc-f-res" data-c6r-ir-res>Ver el indicador' + ico("arrow_downward") + "</a>" : "") + '</div><p class="cmpb-falta"><b>' + x.f[0] + "</b><span>" + x.f[1] + "</span></p></li>";
+      }).join("") + "</ul></div></article>";
     } else if (L === "c") {
       var fila = function(ic, t, v, bar, d, extra) {
         return '<div class="cmpc-f"><dt>' + ico(ic) + t + '</dt><dd><span class="cmpc-v">' + v + "</span>" + (bar != null ? '<span class="cmp-barra cmpc-mini" aria-hidden="true"><i style="width:' + bar + '%"></i></span>' : "") + (d ? '<span class="cmpc-d">' + d + "</span>" : "") + (extra || "") + "</dd></div>";
@@ -17347,7 +17429,121 @@ html body main .vista[data-ruta="/operacion"] table.cmpa-tabla thead th:not(#z0)
     }
     if (L !== "c") dm.hidden = false;
   }
+  (function() {
+    var fino = matchMedia("(hover:hover)").matches && !matchMedia("(forced-colors:active)").matches, nativo = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
+    [].forEach.call(document.querySelectorAll("aside.lateral > div:not(.lat-pie)"), function(Z) {
+      var U = Z.querySelector(":scope > ul.principal");
+      if (!U) return;
+      var B = null, t = 0, ag = null, dentro = false, rec = 0, max = 0;
+      Z.classList.add("pc-menu-zona");
+      function orillas() {
+        Z.classList.toggle("hay-arriba", U.scrollTop > 2);
+        Z.classList.toggle("hay-abajo", max > 2 && U.scrollTop < max - 2);
+      }
+      function medir() {
+        if (!U.offsetParent) return;
+        max = U.scrollHeight - U.clientHeight;
+        Z.classList.toggle("pc-rueda", max > 2);
+        orillas();
+        if (!B) return;
+        var h = Math.max(40, Math.min(72, U.clientHeight * U.clientHeight / U.scrollHeight));
+        rec = Math.max(0, U.clientHeight - h - 8);
+        B.style.top = U.offsetTop + 4 + "px";
+        B.style.height = h + "px";
+        B.style.setProperty("--rec", rec + "px");
+        if (!nativo) mover();
+      }
+      function mover() {
+        B.style.transform = "translateY(" + (max ? rec * U.scrollTop / max : 0) + "px)";
+      }
+      function ver() {
+        clearTimeout(t);
+        if (B && max > 2) B.classList.add("se-ve");
+      }
+      function irse() {
+        clearTimeout(t);
+        t = setTimeout(function() {
+          if (B && !dentro && !ag && !U.matches(":focus-within")) B.classList.remove("se-ve");
+        }, 700);
+      }
+      if (fino) {
+        B = document.createElement("div");
+        B.className = "pc-barra-menu";
+        B.setAttribute("aria-hidden", "true");
+        Z.appendChild(B);
+        Z.classList.add("pc-con-barra");
+        Z.addEventListener("mouseenter", function() {
+          dentro = true;
+          medir();
+          ver();
+        });
+        Z.addEventListener("mouseleave", function() {
+          dentro = false;
+          irse();
+        });
+        B.addEventListener("wheel", function(e) {
+          U.scrollBy({ top: e.deltaY });
+          e.preventDefault();
+        }, { passive: false });
+        B.addEventListener("pointerdown", function(e) {
+          ag = { y: e.clientY, s: U.scrollTop };
+          B.setPointerCapture(e.pointerId);
+          B.classList.add("tomada");
+          e.preventDefault();
+        });
+        B.addEventListener("pointermove", function(e) {
+          if (ag && rec) U.scrollTop = ag.s + (e.clientY - ag.y) * max / rec;
+        });
+        ["pointerup", "pointercancel"].forEach(function(ev) {
+          B.addEventListener(ev, function() {
+            ag = null;
+            B.classList.remove("tomada");
+            irse();
+          });
+        });
+        U.addEventListener("focusin", function() {
+          medir();
+          ver();
+        });
+        U.addEventListener("focusout", irse);
+      }
+      U.addEventListener("scroll", function() {
+        orillas();
+        if (!B) return;
+        if (!nativo) requestAnimationFrame(mover);
+        ver();
+        irse();
+      }, { passive: true });
+      U.addEventListener("click", function() {
+        setTimeout(medir, 60);
+      });
+      function actual() {
+        medir();
+        var a = U.querySelector("a[aria-current]");
+        if (!a || max < 3) return;
+        var r = a.getBoundingClientRect(), u = U.getBoundingClientRect();
+        if (r.top < u.top) U.scrollTop -= u.top - r.top + 8;
+        else if (r.bottom > u.bottom) U.scrollTop += r.bottom - u.bottom + 8;
+      }
+      addEventListener("hashchange", function() {
+        setTimeout(actual, 80);
+      });
+      addEventListener("resize", medir);
+      if (window.ResizeObserver) new ResizeObserver(medir).observe(U);
+      setTimeout(actual, 80);
+    });
+  })();
+  ["mouseover", "focusin"].forEach(function(ev) {
+    document.addEventListener(ev, function(e) {
+      var g = e.target.closest && e.target.closest(".cmpb-an [data-cmpb]"), A = g && g.closest(".cmpb-an");
+      [].forEach.call(document.querySelectorAll(".cmpb-an"), function(x) {
+        if (A === x) x.setAttribute("data-foco", g.getAttribute("data-cmpb"));
+        else x.removeAttribute("data-foco");
+      });
+    });
+  });
   function cicloDos() {
+    segEnmienda();
     enmiendasVer();
     pagosEjemplo();
     unaFuente();
